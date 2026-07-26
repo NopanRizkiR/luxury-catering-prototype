@@ -1,0 +1,152 @@
+@charset "UTF-8";
+
+/* Custom Glass & Border Utilities from Stitch Project */
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(10, 34, 22, 0.06);
+}
+
+.glass-card-dark {
+  background: rgba(18, 52, 36, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.gold-gradient-border {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+              linear-gradient(135deg, #D4AF37 0%, #FED488 50%, #B89228 100%) border-box;
+}
+
+.gold-gradient-border-dark {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#0A2216, #0A2216) padding-box,
+              linear-gradient(135deg, #D4AF37 0%, #FED488 50%, #B89228 100%) border-box;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Hide scrollbars for sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%) !important;
+  color: #0A2216 !important;
+  font-weight: 800 !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 0.875rem 2rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55) !important;
+  filter: brightness(1.08) !important;
+}
+
+.btn-emerald {
+  background-color: #182315 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(212, 175, 55, 0.4) !important;
+  border-radius: 9999px !important;
+  padding: 0.875rem 2rem !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.btn-emerald:hover {
+  background-color: #276246 !important;
+  transform: translateY(-2px) !important;
+}
+
+.btn-outline-gold {
+  background: transparent !important;
+  color: #D4AF37 !important;
+  border: 1.5px solid #D4AF37 !important;
+  border-radius: 9999px !important;
+  padding: 0.875rem 2rem !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  text-decoration: none !important;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(212, 175, 55, 0.15) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Badges */
+.badge-gold {
+  background: rgba(212, 175, 55, 0.15);
+  color: #B89228;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.35rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.badge-emerald {
+  background: rgba(39, 98, 70, 0.15);
+  color: #1C4934;
+  border: 1px solid rgba(39, 98, 70, 0.3);
+  padding: 0.35rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

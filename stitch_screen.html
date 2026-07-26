@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prototype by NaikDigital | Premium Catering Services</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dadad5",
+                    "surface-bright": "#fafaf4",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeee9",
+                    "on-secondary-fixed": "#261900",
+                    "tertiary": "#21211e",
+                    "secondary-fixed-dim": "#e9c176",
+                    "surface-container-highest": "#e3e3de",
+                    "surface-container-low": "#f4f4ee",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "primary-container": "#2d3929",
+                    "surface-tint": "#556250",
+                    "secondary": "#775a19",
+                    "surface": "#fafaf4",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2f312e",
+                    "tertiary-fixed-dim": "#c9c6c2",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#ffdea5",
+                    "on-primary-fixed-variant": "#3e4a39",
+                    "outline": "#757871",
+                    "background": "#fafaf4",
+                    "tertiary-container": "#363633",
+                    "surface-container-high": "#e8e8e3",
+                    "inverse-on-surface": "#f1f1ec",
+                    "secondary-container": "#fed488",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1a1c19",
+                    "outline-variant": "#c5c8bf",
+                    "primary-fixed-dim": "#bdcbb4",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#444841",
+                    "on-secondary-container": "#785a1a",
+                    "inverse-primary": "#bdcbb4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#95a38e",
+                    "on-surface": "#1a1c19",
+                    "tertiary-fixed": "#e5e2dd",
+                    "primary": "#182315",
+                    "primary-fixed": "#d9e7d0",
+                    "on-tertiary-container": "#a09f9a",
+                    "on-primary-fixed": "#131e10",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-variant": "#e3e3de"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "32px",
+                    "unit": "8px",
+                    "stack-md": "24px",
+                    "container-max": "1280px",
+                    "stack-lg": "48px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .gold-gradient-border {
+            border: 1px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(to right, #775a19, #fed488) border-box;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface leading-relaxed overflow-x-hidden">
+<!-- Top Navigation Bar (Shared Component Strategy) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 shadow-sm flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-2">
+<img alt="NaikDigital Catering" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB00DKKz5iPYqn3zF83klYLYvVBPrjRSunmVlKD6C1pIm1zM80RK5Pg8ddfHw_ZA0Q7rJrT7entbvhRgraXH-OTH3x5YogyEYTNSIrLu0NHZbz9_sWzEyo6_41P6QJcowLt1G93mMhPhwbakM1RjZEt_dpvc3ICd6GmpNOtPqFFJaEZ4MjyFAZPF_cEPqLdHEK24WJBFv5mP4xcefsJQH0nyUEEFTm23yJe3XVOPFPuJFmfck3CKI1hH5gJ4yT7ZAAcU0O1pKeE2t3s"/>
+<span class="font-display-lg text-body-lg font-bold tracking-tighter text-primary">Prototype</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full font-label-caps text-label-caps hover:opacity-80 transition-all active:scale-95">
+                Pesan
+            </button>
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer">menu</span>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-12 px-margin-mobile min-h-[90vh] flex flex-col justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-20 scale-110 blur-sm" data-alt="A cinematic, high-end close-up shot of a professional chef meticulously plating a vibrant, gourmet dish in a sunlit, minimalist kitchen. The scene is bathed in soft, natural light that highlights the fresh textures of microgreens and succulent proteins. The overall aesthetic is clean, hygienic, and extremely luxurious, reflecting a premium catering brand's attention to detail." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByiiqDzwpvAgr1xVpm_K6Ul81zh9xyh4Z1bCAOawxqZh6_v01K6Bh9h6kf326rArR8xUWAk7OXypWkHxlHHiOPMIpYfrpQdlTNyMCwD-GJzdiNQoxf8JB67eatq1gLl7QIEA1vJdXpmIzCSqkVs0eOQGfG2lD0bt6fTMbQL0NItapOT6LoiKEU0yRQcsKszXNNsU__S-VVO4eoByJFuLZkutnMM1TS_9DE7rgL4KHrpnMeaQRvkcFsQBTgcnv5HpEsOnvfGjmkZt9e')"></div>
+</div>
+<div class="relative z-10 space-y-6">
+<div class="inline-flex items-center gap-2 bg-secondary-container/30 px-3 py-1 rounded-full text-secondary font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+                RATING TERBAIK DI JAKARTA
+            </div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary leading-tight">
+                Catering Premium dengan Cita Rasa Terbaik untuk <span class="text-secondary italic">Setiap Momen</span>
+</h1>
+<p class="text-on-surface-variant font-body-md">
+                Menyajikan kesempurnaan gastronomi melalui bahan pilihan dan dedikasi tim kuliner profesional untuk acara korporat maupun personal Anda.
+            </p>
+<div class="flex flex-col gap-4 pt-4">
+<button class="w-full bg-primary text-on-primary h-14 rounded-xl font-label-caps flex items-center justify-center gap-2 shadow-xl">
+                    Jelajahi Menu <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex items-center justify-between px-2">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a smiling executive client, bright and clear photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0OQjHaKra4t4RKU7d38PK3JTd01Rg8mYr7KBLQt6YdV96B5GZSelj7JMnz7iPO09Tee9zMfZ0Ypbhd69Xaqj9sB6KxWrG4hi-nnmz_XIKdpynmcx70BSqKWm5ARlicgWnmlGamwFaBVmjGa7eCGJhhItatzLAx1IYKB1H-BLdak-X8DlotqBvpEgh3HaKY4UTPs0aF_bnwpNtlX1ORGKdUdkF9AopYZlNh_SPQwlCOsIvRjS-pKji-8-zW1DaokjDCL-7Ii2Sn_o"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a satisfied corporate customer, clean minimal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4CsUuyHfUwBezwLG3wPjomRRRk78YOg8jfH4NRf14uryUs3zuw-j_sPKkxWF4FVAETwP0jurvgPL0Fi1gd96ooYNedkZirEj1qi8DzZCptpIzsdEBeo_c6K8Na0-zo4kUGiWixj8do75r9jTBnsoY5wYdHGwN6aCebcsrkGDKlSjdgSD7q_tQCOyNsAyn5i7I1mdRJo-W2hW3fT3bRSRw4t9a4rtbA1ATaVchbfBDD_mqFyOZ7oQzYyyj2B8u6q5z9eVSrXvtNtHQ"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A smiling woman in a professional setting, warm natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlM10GqqYVvrcmiPoDpo_g758X6IE7ympD8bDPkumAbnaTmBdzHh3POm3Z8jx6s_1TdR2SZ_GACVxTkjqSqE7mp_4nL2K4teNduHnPuxonV7aCyj1DOHr_vM_-_NYqN-Olek0_0edB_Ey5yg7suTGXDaPssMqvAkKEDMp0vcfJtOOLl_rPeVtCc9jm4fpMY_6uc58l9E-YtIhOxhJbnMFONU-COV6yFq-JYrfZ_CxlKx45MMvWCoypt3R76Y8ofc9nD7raO47xuEHJ"/>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">4.9/5 Stars</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">5000+ Pesanan Berhasil</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Cards Decoration -->
+<div class="absolute -right-20 top-1/4 w-64 h-64 bg-secondary/10 rounded-full blur-3xl animate-pulse"></div>
+</section>
+<!-- Trusted By Slider (Simplified for Mobile) -->
+<section class="py-8 bg-surface-container-low overflow-hidden">
+<p class="text-center font-label-caps text-[10px] text-outline mb-6 tracking-[0.2em]">DIPERCAYA OLEH KORPORASI TERNAMA</p>
+<div class="flex space-x-12 animate-[scroll_30s_linear_infinite] whitespace-nowrap px-margin-mobile items-center opacity-60 grayscale">
+<span class="font-bold text-xl">Telkom</span>
+<span class="font-bold text-xl">Pertamina</span>
+<span class="font-bold text-xl">PLN</span>
+<span class="font-bold text-xl">BRI</span>
+<span class="font-bold text-xl">Mandiri</span>
+<span class="font-bold text-xl">Astra</span>
+<span class="font-bold text-xl">Biofarma</span>
+<span class="font-bold text-xl">Unilever</span>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-stack-lg px-margin-mobile space-y-stack-md">
+<div class="text-center space-y-2">
+<h2 class="font-headline-md text-headline-md text-primary">Kenapa Memilih Kami?</h2>
+<p class="text-on-surface-variant">Standar keunggulan dalam setiap layanan catering kami.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Grid Item 1 -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-4 shadow-sm border border-white">
+<div class="w-10 h-10 bg-primary-container text-on-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Bahan Fresh</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Pilihan terbaik setiap pagi.</p>
+</div>
+</div>
+<!-- Grid Item 2 -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-4 shadow-sm border border-white">
+<div class="w-10 h-10 bg-secondary-container text-on-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Menu Custom</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Sesuai kebutuhan diet &amp; selera.</p>
+</div>
+</div>
+<!-- Additional items would follow this pattern... -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-4 shadow-sm border border-white">
+<div class="w-10 h-10 bg-surface-container-highest text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Sertifikasi Halal</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Terjamin 100% MUI.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-4 shadow-sm border border-white">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Tepat Waktu</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Garansi pengiriman presisi.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Certification Section -->
+<section class="py-12 bg-primary text-on-primary overflow-hidden">
+<div class="px-margin-mobile text-center space-y-6">
+<h2 class="font-headline-md text-headline-md text-on-primary-container">Kualitas Terjamin</h2>
+<div class="flex flex-wrap justify-center gap-4">
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex flex-col items-center gap-2 w-28">
+<span class="material-symbols-outlined text-3xl text-secondary-fixed">verified_user</span>
+<span class="text-[10px] font-bold">HALAL MUI</span>
+</div>
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex flex-col items-center gap-2 w-28">
+<span class="material-symbols-outlined text-3xl text-secondary-fixed">health_and_safety</span>
+<span class="text-[10px] font-bold">HYGIENE</span>
+</div>
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex flex-col items-center gap-2 w-28">
+<span class="material-symbols-outlined text-3xl text-secondary-fixed">high_quality</span>
+<span class="text-[10px] font-bold">ISO 22000</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Showcase -->
+<section class="py-stack-lg bg-surface">
+<div class="px-margin-mobile space-y-stack-md">
+<div class="flex justify-between items-end">
+<div class="space-y-2">
+<p class="text-secondary font-label-caps text-label-caps uppercase">Menu Kami</p>
+<h2 class="font-headline-md text-headline-md text-primary">Pilihan Terpopuler</h2>
+</div>
+<a class="text-secondary font-bold text-sm flex items-center gap-1" href="#">Lihat Semua <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-6 pb-4 -mx-margin-mobile px-margin-mobile">
+<!-- Menu Card 1 -->
+<div class="min-w-[280px] space-y-4">
+<div class="relative h-60 rounded-2xl overflow-hidden shadow-lg group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A premium Bento Box arrangement featuring grilled salmon, organic vegetables, and fragant jasmine rice, presented in a clean, minimalist wooden container. Soft morning light creates a fresh and appetizing look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-7U3rD1a4Quoeqel3QhgWUSNHXXAUVMliDWTORe8tmUms-WoSM7dPCt0nnmuvRNhItwaC5ULmNNk87DnPWstnXJOenyEJcZSm8hhbiWXUp-csYYS2hq5-k2fSEf6Z3VTzafsFuNpOkoeErTJejfpZHnan2EuvPYWgqrn0Pnu8XHlAK0I9m7___TB9c2s_RCCuBeW3q9BRfc7ASPwbPXrD4NVXAXuR0IdwJTCy8bGuKg5XCG1aHXHdxMrSWTzV9WS_cuxrOeAQNbct"/>
+<div class="absolute top-4 left-4 bg-primary/90 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Best Seller</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-bold text-primary">Exclusive Nasi Box</h3>
+<p class="text-on-surface-variant text-sm">Paket lengkap dengan menu nusantara premium.</p>
+<p class="text-secondary font-bold text-lg mt-2">Rp 45.000 <span class="text-xs text-outline font-normal">/ porsi</span></p>
+</div>
+</div>
+<!-- Menu Card 2 -->
+<div class="min-w-[280px] space-y-4">
+<div class="relative h-60 rounded-2xl overflow-hidden shadow-lg group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A lavish buffet or 'Prasmanan' spread showcasing multiple high-end gourmet dishes including slow-cooked meats, artisanal salads, and exotic side dishes. The arrangement is elegant with floral accents and warm evening lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDYoQYyzL-EVvC4TwfFGQu77oHEYcwBPZWfiLrrEqQ8KR6BRZGOgK2SCqm2YONZRki1z-C2LnfJ7vFUnkPodSlX_VR2QiXEFu5ErFaA-ixFCZymAb4bvW3vmWPUes6i-cjao1W5wS6Zn3cSJZDEp-HqgeA-aMMReyypLLblZ8fSR1Vh_SYQd1HSypVvqyV70LSBoNfo0oiiQK6Hb0q9kIgqd2_SPE_ryTfX6ylTEV-sPY3m5ziBCyayu6LcKVaeNtWyGj25ZNC6Blf"/>
+</div>
+<div class="space-y-1">
+<h3 class="font-bold text-primary">Luxury Buffet Event</h3>
+<p class="text-on-surface-variant text-sm">Penyajian prasmanan elegan untuk acara korporat.</p>
+<p class="text-secondary font-bold text-lg mt-2">Rp 125.000 <span class="text-xs text-outline font-normal">/ porsi</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Packages -->
+<section class="py-stack-lg px-margin-mobile bg-surface-container-low">
+<div class="text-center mb-10">
+<h2 class="font-headline-md text-headline-md text-primary">Paket Catering</h2>
+<p class="text-on-surface-variant">Opsi fleksibel untuk setiap skala acara.</p>
+</div>
+<div class="space-y-6">
+<!-- Premium Card: Platinum -->
+<div class="gold-gradient-border p-8 rounded-3xl bg-white shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary px-6 py-1 rounded-bl-2xl text-[10px] font-bold text-white uppercase">Most Popular</div>
+<div class="space-y-4">
+<h3 class="font-display-lg text-headline-md text-primary">Platinum Corporate</h3>
+<p class="text-on-surface-variant text-sm">Solusi eksklusif untuk pertemuan dewan direksi dan tamu VVIP.</p>
+<hr class="border-outline-variant"/>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                            Menu Custom by Executive Chef
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                            Pramusaji Profesional (VVIP Standard)
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                            Set Meja Fine-Dining
+                        </li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold mt-4">Hubungi Consultant</button>
+</div>
+</div>
+<!-- Standard Card: Silver -->
+<div class="p-8 rounded-3xl bg-white border border-outline-variant/30 shadow-sm">
+<div class="space-y-4">
+<h3 class="font-display-lg text-headline-md text-primary">Daily Corporate</h3>
+<p class="text-on-surface-variant text-sm">Makan siang kantor harian yang bernutrisi dan higienis.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary/40 text-lg">check_circle</span>
+                            Menu Berubah Setiap Hari
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary/40 text-lg">check_circle</span>
+                            Packaging Eco-Friendly
+                        </li>
+</ul>
+<button class="w-full py-4 border border-primary text-primary rounded-xl font-bold mt-4">Cek Detail</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Timeline -->
+<section class="py-stack-lg px-margin-mobile">
+<h2 class="font-headline-md text-headline-md text-primary mb-12 text-center">Bagaimana Kami Bekerja</h2>
+<div class="space-y-8 relative">
+<div class="absolute left-6 top-0 bottom-0 w-0.5 bg-secondary-container"></div>
+<div class="flex gap-6 relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-bold">1</div>
+<div class="pt-2">
+<h4 class="font-bold text-primary">Konsultasi Gratis</h4>
+<p class="text-sm text-on-surface-variant">Diskusikan tema, budget, dan preferensi menu anda.</p>
+</div>
+</div>
+<div class="flex gap-6 relative z-10">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-secondary flex items-center justify-center shrink-0 font-bold">2</div>
+<div class="pt-2">
+<h4 class="font-bold text-primary">Food Tasting</h4>
+<p class="text-sm text-on-surface-variant">Uji cita rasa menu pilihan untuk kepuasan total.</p>
+</div>
+</div>
+<div class="flex gap-6 relative z-10">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-primary flex items-center justify-center shrink-0 font-bold">3</div>
+<div class="pt-2">
+<h4 class="font-bold text-primary">Produksi &amp; Delivery</h4>
+<p class="text-sm text-on-surface-variant">Pengolahan higienis dan pengantaran tepat waktu.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-stack-lg bg-primary-container text-on-primary-container overflow-hidden">
+<div class="px-margin-mobile space-y-8">
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-on-primary">Suara Klien Kami</h2>
+<p class="text-on-primary-container/80 mt-2">Kepuasan anda adalah misi utama kami.</p>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-4 -mx-margin-mobile px-margin-mobile">
+<div class="min-w-[300px] bg-white/5 border border-white/10 p-6 rounded-2xl space-y-4">
+<div class="flex gap-1 text-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-on-primary/90 text-sm">"Layanan yang sangat luar biasa. Tim Prototype menangani event tahunan kantor kami dengan sangat profesional. Makanan masih hangat saat sampai."</p>
+<div>
+<p class="font-bold text-on-primary">Anisa Rahmawati</p>
+<p class="text-[10px] uppercase tracking-widest text-on-primary/60">HR Director, Tech Global</p>
+</div>
+</div>
+<div class="min-w-[300px] bg-white/5 border border-white/10 p-6 rounded-2xl space-y-4">
+<div class="flex gap-1 text-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-on-primary/90 text-sm">"Sangat puas dengan kualitas menu sehatnya. Tim kami merasa lebih segar setelah makan siang yang disediakan Prototype."</p>
+<div>
+<p class="font-bold text-on-primary">Budi Santoso</p>
+<p class="text-[10px] uppercase tracking-widest text-on-primary/60">Ops Manager, Logistikindo</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="py-stack-lg px-margin-mobile">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-8">Pertanyaan Umum</h2>
+<div class="space-y-4">
+<details class="group glass-card rounded-xl border border-outline-variant/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none font-bold text-primary">
+                    Apakah semua menu bersertifikasi Halal?
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-sm text-on-surface-variant leading-relaxed">
+                    Ya, seluruh operasional dapur dan menu kami telah mengantongi sertifikasi Halal MUI yang diperbarui secara berkala untuk menjamin ketenangan konsumen.
+                </div>
+</details>
+<details class="group glass-card rounded-xl border border-outline-variant/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none font-bold text-primary">
+                    Berapa minimum pemesanan?
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-sm text-on-surface-variant leading-relaxed">
+                    Untuk Nasi Box minimum adalah 20 porsi, sedangkan untuk Prasmanan minimum adalah 50 porsi. Untuk acara korporat besar, silakan hubungi tim sales kami.
+                </div>
+</details>
+<details class="group glass-card rounded-xl border border-outline-variant/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none font-bold text-primary">
+                    Bisa custom menu untuk alergi tertentu?
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-sm text-on-surface-variant leading-relaxed">
+                    Sangat bisa. Kami memiliki opsi menu khusus bagi yang memiliki alergi kacang, gluten-free, atau diet vegan/vegetarian.
+                </div>
+</details>
+</div>
+</section>
+<!-- Contact & Map -->
+<section class="py-stack-lg px-margin-mobile bg-surface-container">
+<div class="space-y-stack-md">
+<div class="bg-primary p-8 rounded-3xl text-on-primary text-center space-y-6">
+<h2 class="font-headline-md text-headline-md">Siap Menyajikan Hidangan Terbaik?</h2>
+<p class="text-on-primary-container">Jadikan acara anda tak terlupakan dengan layanan catering premium kami.</p>
+<button class="w-full bg-secondary-container text-on-secondary-container py-4 rounded-xl font-bold">Konsultasi Sekarang</button>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span> Lokasi Kami
+                </h4>
+<div class="w-full h-48 rounded-2xl overflow-hidden shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-location="Jakarta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuabMlmNcE6Eup4CDrGBaRAau2NgZVqsWJkYlmNRkZ3_r8_9qwuIGGKlziLkAFzSnUT9BruRwLD1alugYlu0mg75aPROo7UlDEdsO6txd-mXA38OT8eV86ZbhQ2C6twNIuxRnrZSY5sfbAlj-V8eZQEeYbnHZyRwkVN7WUBBnkCoruw6E3LL6NxoCpGAfLvHLSPFtZvuZtAoWtbnjmeRmktxDMjE0qtnvzlglgkz76D76-_twnFy459bQyz-Tn2jYmAUiIMwO72hka')"></div>
+</div>
+<p class="text-sm text-on-surface-variant">Jl. Senopati No. 88, Jakarta Selatan, DKI Jakarta 12190</p>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component Strategy) -->
+<footer class="bg-primary dark:bg-tertiary-container text-on-primary dark:text-on-tertiary-container w-full flex flex-col gap-stack-md px-margin-mobile py-stack-lg text-center items-center">
+<img alt="Logo" class="h-12 w-auto invert brightness-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB00DKKz5iPYqn3zF83klYLYvVBPrjRSunmVlKD6C1pIm1zM80RK5Pg8ddfHw_ZA0Q7rJrT7entbvhRgraXH-OTH3x5YogyEYTNSIrLu0NHZbz9_sWzEyo6_41P6QJcowLt1G93mMhPhwbakM1RjZEt_dpvc3ICd6GmpNOtPqFFJaEZ4MjyFAZPF_cEPqLdHEK24WJBFv5mP4xcefsJQH0nyUEEFTm23yJe3XVOPFPuJFmfck3CKI1hH5gJ4yT7ZAAcU0O1pKeE2t3s"/>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-primary/70 font-body-md hover:text-secondary-container transition-colors" href="#">Tentang Kami</a>
+<a class="text-on-primary/70 font-body-md hover:text-secondary-container transition-colors" href="#">Sertifikasi</a>
+<a class="text-on-primary/70 font-body-md hover:text-secondary-container transition-colors" href="#">Karir</a>
+<a class="text-on-primary/70 font-body-md hover:text-secondary-container transition-colors" href="#">Kebijakan Privasi</a>
+</div>
+<p class="font-body-md text-on-primary/50 text-[10px]">© 2024 Prototype by NaikDigital. All rights reserved.</p>
+</footer>
+<!-- Persistent Floating WhatsApp CTA -->
+<div class="fixed bottom-24 right-6 z-40">
+<a class="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl animate-bounce hover:scale-110 transition-transform" href="https://wa.me/628123456789" target="_blank">
+<svg class="w-8 h-8 text-white fill-current" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+</svg>
+</a>
+</div>
+<!-- Bottom Nav Bar (Shared Component Strategy - Mobile Only) -->
+<div class="md:hidden fixed bottom-0 w-full rounded-t-xl z-50 bg-surface/90 backdrop-blur-lg border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex justify-around items-center h-20 pb-safe px-4">
+<div class="flex flex-col items-center justify-center text-primary bg-secondary-container/30 rounded-full px-4 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px]">Beranda</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-caps text-[10px]">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">liquor</span>
+<span class="font-label-caps text-[10px]">Paket</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-[10px]">Kontak</span>
+</div>
+</div>
+<script>
+        // Simple Intersection Observer for Fade-up animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('reveal');
+            observer.observe(section);
+        });
+
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>
