@@ -132,18 +132,6 @@ export const FloatingCRO: React.FC<FloatingCROProps> = () => {
 
         </div>
       )}
-      {/* STICKY BOTTOM BAR FOR MOBILE SCREENS */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/60 p-3 flex items-center gap-3 shadow-2xl">
-        <a
-          href="https://wa.me/6281234567890?text=Halo%20Savoria,%20saya%20mau%20tanya%20paket%20catering."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full py-3 px-4 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 border border-emerald-600 text-decoration-none shadow-md"
-        >
-          <MessageCircle className="w-4 h-4" />
-          <span>Chat WhatsApp</span>
-        </a>
-      </div>
 
     </>
   );
