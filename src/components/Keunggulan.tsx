@@ -17,26 +17,26 @@ import {
 export const Keunggulan: React.FC = () => {
   // Map icon names to components
   const iconMap: Record<string, React.ReactNode> = {
-    Apple: <Apple className="w-7 h-7 text-[#D4AF37]" />,
-    Award: <Award className="w-7 h-7 text-[#D4AF37]" />,
-    ChefHat: <ChefHat className="w-7 h-7 text-[#D4AF37]" />,
-    ShieldCheck: <ShieldCheck className="w-7 h-7 text-[#D4AF37]" />,
-    MessagesSquare: <MessagesSquare className="w-7 h-7 text-[#D4AF37]" />,
-    Clock: <Clock className="w-7 h-7 text-[#D4AF37]" />,
-    Receipt: <Receipt className="w-7 h-7 text-[#D4AF37]" />,
-    Sliders: <Sliders className="w-7 h-7 text-[#D4AF37]" />,
-    Truck: <Truck className="w-7 h-7 text-[#D4AF37]" />,
-    Users: <Users className="w-7 h-7 text-[#D4AF37]" />
+    Apple: <Apple className="w-7 h-7 text-[#2A6F4E]" />,
+    Award: <Award className="w-7 h-7 text-[#2A6F4E]" />,
+    ChefHat: <ChefHat className="w-7 h-7 text-[#2A6F4E]" />,
+    ShieldCheck: <ShieldCheck className="w-7 h-7 text-[#2A6F4E]" />,
+    MessagesSquare: <MessagesSquare className="w-7 h-7 text-[#2A6F4E]" />,
+    Clock: <Clock className="w-7 h-7 text-[#2A6F4E]" />,
+    Receipt: <Receipt className="w-7 h-7 text-[#2A6F4E]" />,
+    Sliders: <Sliders className="w-7 h-7 text-[#2A6F4E]" />,
+    Truck: <Truck className="w-7 h-7 text-[#2A6F4E]" />,
+    Users: <Users className="w-7 h-7 text-[#2A6F4E]" />
   };
 
   return (
-    <section id="keunggulan" className="py-20 bg-gradient-to-b from-[#FAF7F2] via-white to-[#FAF7F2] relative">
+    <section id="keunggulan" className="py-20 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="badge-emerald mb-3 inline-block">Mengapa Memilih Kami</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-[#0A2216]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-[#113321]">
             10 Keunggulan Utama <br />
             <span className="text-gold-gradient font-serif">Savoria Catering</span>
           </h2>
@@ -50,16 +50,16 @@ export const Keunggulan: React.FC = () => {
           {ADVANTAGES.map((adv) => (
             <div
               key={adv.id}
-              className="p-6 rounded-2xl bg-white border border-amber-900/10 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-start relative group overflow-hidden"
+              className="p-6 rounded-2xl bg-white border border-slate-200/50 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-start relative group overflow-hidden"
             >
               {/* Top Accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#2A6F4E] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-              <div className="w-14 h-14 rounded-2xl bg-[#0A2216] flex items-center justify-center mb-5 shadow-md group-hover:scale-110 transition-transform">
-                {iconMap[adv.iconName] || <CheckCircle2 className="w-7 h-7 text-[#D4AF37]" />}
+              <div className="w-14 h-14 rounded-2xl bg-[#E8F0EA] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                {iconMap[adv.iconName] || <CheckCircle2 className="w-7 h-7 text-[#2A6F4E]" />}
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-[#0A2216] mb-2 group-hover:text-[#B89228] transition-colors">
+              <h3 className="font-serif text-lg font-bold text-[#113321] mb-2 group-hover:text-[#2A6F4E] transition-colors">
                 {adv.title}
               </h3>
 

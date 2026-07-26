@@ -39,7 +39,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-sans selection:bg-[#D4AF37] selection:text-emerald-950">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#2A6F4E] selection:text-white">
       {/* 1. STICKY NAVBAR */}
       <Navbar onOpenConsultation={scrollToContact} />
 

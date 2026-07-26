@@ -38,7 +38,7 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
         {showBackToTop && (
           <button
             onClick={scrollToTop}
-            className="p-3 rounded-full bg-[#0A2216] text-[#D4AF37] border border-[#D4AF37]/50 shadow-xl hover:bg-emerald-900 transition-all"
+            className="p-3 rounded-full bg-[#2A6F4E] text-white shadow-xl hover:bg-[#113321] transition-all"
             aria-label="Back to Top"
           >
             <ArrowUp className="w-5 h-5" />
@@ -53,28 +53,28 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
         >
           <MessageCircle className="w-7 h-7" />
           {/* Notification Ping Dot */}
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-amber-400 rounded-full border-2 border-emerald-900 animate-ping" />
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-amber-400 rounded-full border-2 border-emerald-900" />
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-emerald-900 animate-ping" />
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-emerald-900" />
         </button>
 
       </div>
 
       {/* WHATSAPP POPUP CHAT SIMULATOR MODAL */}
       {waModalOpen && (
-        <div className="fixed bottom-24 right-6 z-50 max-w-sm w-[90vw] bg-white rounded-3xl shadow-2xl border border-amber-300 overflow-hidden animate-fadeIn">
+        <div className="fixed bottom-24 right-6 z-50 max-w-sm w-[90vw] bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden animate-fadeIn">
           
           {/* Header */}
-          <div className="bg-[#0A2216] text-white p-4 flex items-center justify-between">
+          <div className="bg-[#113321] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37] text-emerald-950 font-bold flex items-center justify-center font-serif text-lg">
+                <div className="w-10 h-10 rounded-full bg-[#2A6F4E] text-white font-bold flex items-center justify-center font-serif text-lg">
                   S
                 </div>
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#0A2216]" />
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#113321]" />
               </div>
               <div>
                 <h4 className="font-serif font-bold text-sm text-white">Savoria Fast Response</h4>
-                <p className="text-[10px] text-amber-300">Online • Balas &lt; 3 Menit</p>
+                <p className="text-[10px] text-emerald-300">Online • Balas &lt; 3 Menit</p>
               </div>
             </div>
 
@@ -87,7 +87,7 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
           </div>
 
           {/* Chat Body */}
-          <div className="p-4 bg-[#F4EFE6] space-y-3 text-xs">
+          <div className="p-4 bg-[#F4F7F5] space-y-3 text-xs">
             <div className="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-slate-700 space-y-1">
               <p className="font-bold text-emerald-900">Halo Klien Savoria! 👋</p>
               <p>Ada yang bisa tim konsultan catering kami bantu hari ini? Tulis pertanyaan atau pilih menu di bawah ini.</p>
@@ -101,7 +101,7 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
               onClick={() => {
                 setQuickMsg('Halo, saya minta pricelist katalog catering terbaru.');
               }}
-              className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-amber-50 text-[11px] text-slate-700 font-medium border border-slate-200 transition-colors"
+              className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-emerald-50/50 text-[11px] text-slate-700 font-medium border border-slate-200 transition-colors"
             >
               📄 Minta Katalog & Pricelist PDF
             </button>
@@ -110,7 +110,7 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
               onClick={() => {
                 setQuickMsg('Halo, saya mau konsultasi catering pernikahan untuk 500 pax.');
               }}
-              className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-amber-50 text-[11px] text-slate-700 font-medium border border-slate-200 transition-colors"
+              className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-emerald-50/50 text-[11px] text-slate-700 font-medium border border-slate-200 transition-colors"
             >
               💍 Konsultasi Catering Wedding
             </button>
@@ -121,7 +121,7 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
                 value={quickMsg}
                 onChange={(e) => setQuickMsg(e.target.value)}
                 placeholder="Tulis pesan..."
-                className="flex-1 px-3 py-2 rounded-full border border-slate-300 text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="flex-1 px-3 py-2 rounded-full border border-slate-300 text-xs focus:outline-none focus:border-[#2A6F4E]"
               />
               <button
                 type="submit"
@@ -136,14 +136,14 @@ export const FloatingCRO: React.FC<FloatingCROProps> = ({ onOpenConsultation }) 
       )}
 
       {/* STICKY BOTTOM BAR FOR MOBILE SCREENS */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0A2216]/95 backdrop-blur-md border-t border-amber-500/30 p-3 flex items-center gap-3 shadow-2xl">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/60 p-3 flex items-center gap-3 shadow-2xl">
         <a
           href="https://wa.me/6281234567890?text=Halo%20Savoria,%20saya%20mau%20tanya%20paket%20catering."
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-3 px-4 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 border border-emerald-500/30 text-decoration-none"
+          className="flex-1 py-3 px-4 rounded-full bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2 border border-emerald-200 text-decoration-none"
         >
-          <MessageCircle className="w-4 h-4 text-emerald-300" />
+          <MessageCircle className="w-4 h-4 text-emerald-600" />
           <span>Chat WhatsApp</span>
         </a>
 

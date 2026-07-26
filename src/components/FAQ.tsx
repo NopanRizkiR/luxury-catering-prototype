@@ -17,13 +17,13 @@ export const FAQ: React.FC = () => {
   );
 
   return (
-    <section id="faq" className="py-24 bg-[#FAF7F2] relative">
+    <section id="faq" className="py-24 bg-white relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="badge-emerald mb-3 inline-block">Pertanyaan Umum (FAQ)</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-[#0A2216]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-[#113321]">
             Hal yang Sering Ditanyakan <br />
             <span className="text-gold-gradient font-serif">Oleh Calon Klien Kami</span>
           </h2>
@@ -40,7 +40,7 @@ export const FAQ: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari pertanyaan... (contoh: Halal, Minimal Order, Dadakan, DP)"
-            className="w-full pl-12 pr-4 py-3.5 rounded-full bg-white border border-slate-300 shadow-md text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-amber-200 transition-all"
+            className="w-full pl-12 pr-4 py-3.5 rounded-full bg-white border border-slate-300 shadow-md text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#2A6F4E] focus:ring-2 focus:ring-emerald-100 transition-all"
           />
         </div>
 
@@ -54,38 +54,38 @@ export const FAQ: React.FC = () => {
                   key={faq.id}
                   className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? 'bg-white border-[#D4AF37] shadow-xl'
+                      ? 'bg-white border-[#2A6F4E] shadow-xl'
                       : 'bg-white border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <button
                     onClick={() => toggleAccordion(faq.id)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-[#0A2216] text-base sm:text-lg focus:outline-none"
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-[#113321] text-base sm:text-lg focus:outline-none"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-mono font-bold shrink-0">
+                      <span className="w-7 h-7 rounded-full bg-[#E8F0EA] text-[#2A6F4E] text-xs flex items-center justify-center font-mono font-bold shrink-0">
                         ?
                       </span>
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${
+                      className={`w-5 h-5 text-[#2A6F4E] shrink-0 transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-amber-50/30 animate-fadeIn">
+                    <div className="px-6 pb-6 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-[#F8FAF8] animate-fadeIn">
                       <p>{faq.answer}</p>
                       
-                      <div className="mt-4 pt-3 border-t border-amber-200/50 flex items-center justify-between text-xs">
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                         <span className="badge-gold text-[10px]">{faq.category}</span>
                         <a
                           href="https://wa.me/6281234567890?text=Halo%20Savoria,%20saya%20ingin%20tanya%20lebih%20lanjut%20soal%20FAQ."
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-emerald-700 font-bold hover:underline flex items-center gap-1 text-decoration-none"
+                          className="text-emerald-800 font-bold hover:underline flex items-center gap-1 text-decoration-none"
                         >
                           <MessageCircle className="w-3.5 h-3.5" /> Tanya Tim via WA
                         </a>

@@ -6,7 +6,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
   return (
-    <section id="hero" className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 min-h-[90vh] flex flex-col justify-center overflow-hidden bg-[#FAF7F2]">
+    <section id="hero" className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 min-h-[90vh] flex flex-col justify-center overflow-hidden bg-white">
       {/* BACKGROUND IMAGE SHOWCASE */}
       <div className="absolute inset-0 z-0">
         <div
@@ -15,12 +15,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
             backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuByiiqDzwpvAgr1xVpm_K6Ul81zh9xyh4Z1bCAOawxqZh6_v01K6Bh9h6kf326rArR8xUWAk7OXypWkHxlHHiOPMIpYfrpQdlTNyMCwD-GJzdiNQoxf8JB67eatq1gLl7QIEA1vJdXpmIzCSqkVs0eOQGfG2lD0bt6fTMbQL0NItapOT6LoiKEU0yRQcsKszXNNsU__S-VVO4eoByJFuLZkutnMM1TS_9DE7rgL4KHrpnMeaQRvkcFsQBTgcnv5HpEsOnvfGjmkZt9e')`
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
       </div>
 
       {/* FLOATING DECORATION BLUR */}
-      <div className="absolute -right-20 top-1/4 w-72 h-72 bg-[#fed488]/30 rounded-full blur-3xl animate-pulse pointer-events-none" />
+      <div className="absolute -right-20 top-1/4 w-72 h-72 bg-[#2A6F4E]/10 rounded-full blur-3xl animate-pulse pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
         
@@ -28,20 +28,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
         <div className="lg:col-span-7 space-y-6 text-left">
           
           {/* RATING BADGE */}
-          <div className="inline-flex items-center gap-2 bg-[#fed488]/40 px-3.5 py-1.5 rounded-full text-[#785a1a] font-bold text-xs shadow-sm border border-amber-300">
-            <span className="material-symbols-outlined text-base text-amber-600" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <div className="inline-flex items-center gap-2 bg-emerald-50 px-3.5 py-1.5 rounded-full text-emerald-850 font-bold text-xs shadow-sm border border-emerald-200">
+            <span className="material-symbols-outlined text-base text-emerald-600" style={{ fontVariationSettings: "'FILL' 1" }}>
               stars
             </span>
             <span>RATING TERBAIK DI JAKARTA</span>
           </div>
 
           {/* MAIN HEADLINE */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#182315] leading-tight tracking-tight font-serif">
-            Catering Premium dengan Cita Rasa Terbaik untuk <span className="text-[#775a19] italic font-serif">Setiap Momen</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#113321] leading-tight tracking-tight font-serif">
+            Catering Premium dengan Cita Rasa Terbaik untuk <span className="text-[#2A6F4E] italic font-serif">Setiap Momen</span>
           </h1>
 
           {/* SUBHEADLINE */}
-          <p className="text-base sm:text-lg text-[#444841] font-normal leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
             Melayani catering harian, kantor, wedding, aqiqah, prasmanan, nasi box, coffee break, hingga event besar dengan kualitas premium dan standar kebersihan terbaik.
           </p>
 
@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* CLIENT SATISFACTION AVATARS & STATS */}
-          <div className="pt-6 border-t border-slate-300/60 flex items-center justify-between max-w-md">
+          <div className="pt-6 border-t border-slate-200 flex items-center justify-between max-w-md">
             <div className="flex -space-x-3">
               <div className="w-11 h-11 rounded-full border-2 border-white bg-slate-200 overflow-hidden shadow">
                 <img
@@ -91,11 +91,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
             </div>
 
             <div className="text-right">
-              <p className="font-extrabold text-base text-[#182315] flex items-center justify-end gap-1">
-                <span className="material-symbols-outlined text-amber-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+              <p className="font-extrabold text-base text-[#113321] flex items-center justify-end gap-1">
+                <span className="material-symbols-outlined text-amber-550 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                 4.9/5 Stars
               </p>
-              <p className="text-xs text-slate-600 uppercase tracking-widest font-semibold">
+              <p className="text-xs text-slate-500 uppercase tracking-widest font-semibold">
                 5000+ Pesanan Berhasil
               </p>
             </div>
@@ -105,28 +105,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
 
         {/* RIGHT COLUMN: DISH CARD HIGHLIGHT */}
         <div className="lg:col-span-5 relative flex justify-center">
-          <div className="relative w-full max-w-md bg-[#182315] p-4 rounded-3xl border-2 border-[#D4AF37]/50 shadow-2xl text-white">
+          <div className="relative w-full max-w-md bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xl text-slate-800">
             <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden mb-4">
               <img
                 src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
                 alt="Signature Dish Rendang Wagyu"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-3 left-3 bg-[#D4AF37] text-emerald-950 font-black text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="absolute top-3 left-3 bg-[#2A6F4E] text-white font-black text-[10px] px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                 ★ Best Seller
               </span>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-serif font-bold text-xl text-white">
+              <h3 className="font-serif font-bold text-xl text-[#113321]">
                 Rendang Wagyu Royal Signature
               </h3>
-              <p className="text-xs text-amber-100/80 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Daging Wagyu Marbling 5 dimasak 12 jam dengan rempah Nusantara otentik khas Savoria.
               </p>
-              <div className="pt-3 border-t border-white/10 flex justify-between items-center text-xs">
-                <span className="font-mono text-amber-300 font-bold text-sm">Mulai Rp 52.000 / pax</span>
-                <span className="text-emerald-400 font-semibold">100% Halal MUI</span>
+              <div className="pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+                <span className="font-mono text-[#2A6F4E] font-bold text-sm">Mulai Rp 52.000 / pax</span>
+                <span className="text-emerald-700 font-semibold">100% Halal MUI</span>
               </div>
             </div>
           </div>
